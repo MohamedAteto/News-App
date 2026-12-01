@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
 class CustomField extends StatelessWidget {
-  String label;
-  IconData prefixIcon;
-  IconData sufixIcon;
-  TextEditingController controller;
-  bool obscure;
-  CustomField({
+  final String label;
+  final IconData prefixIcon;
+  final IconData sufixIcon;
+  final TextEditingController controller;
+  final bool obscure;
+  const CustomField({
     required this.label,
     required this.controller,
     required this.prefixIcon,
@@ -33,10 +33,9 @@ class CustomField extends StatelessWidget {
       },
       obscureText: obscure,
       decoration: InputDecoration(
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(30)),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
         labelText: label,
         prefixIcon: Icon(prefixIcon),
-        suffixIcon: Icon(sufixIcon),
       ),
     );
   }

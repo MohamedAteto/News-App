@@ -4,22 +4,38 @@ import 'package:news_app/widgets/news_item.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {
-  const new({super.key});
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(title: const Text("Daily News")),
       body: Consumer<ArticleProvider>(
         builder: (context, value, child) {
           final data = value.dataModel?.articles;
           if (data == null) {
             value.getNews();
-            return Center(child: CircularProgressIndicator());
+            return const Center(child: CircularProgressIndicator());
           } else {
-            return ListView.builder(
-              itemBuilder: (context, index) => NewsItem(article: data[index]),
-              itemCount: data.length,
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 28),
+              children: [
+                const Text(
+                  "Top stories",
+                  style: TextStyle(
+                    fontSize: 27,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xff172b3d),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  "The latest headlines, all in one place.",
+                  style: TextStyle(color: Colors.blueGrey.shade600),
+                ),
+                const SizedBox(height: 18),
+                ...data.map((article) => NewsItem(article: article)),
+              ],
             );
           }
         },
